@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D445EE9324AFF99100786B24 /* ActivityIndicatorview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */; };
+		D445EE9724AFFAD700786B24 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE9624AFFAD700786B24 /* ErrorView.swift */; };
 		D452A45924AFE0AB00D5882A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D452A45824AFE0AB00D5882A /* AppDelegate.swift */; };
 		D452A45B24AFE0AB00D5882A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D452A45A24AFE0AB00D5882A /* SceneDelegate.swift */; };
 		D452A45D24AFE0AB00D5882A /* ImageGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D452A45C24AFE0AB00D5882A /* ImageGalleryView.swift */; };
@@ -26,6 +28,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIndicatorview.swift; sourceTree = "<group>"; };
+		D445EE9624AFFAD700786B24 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
 		D452A45524AFE0AB00D5882A /* GalleryApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GalleryApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D452A45824AFE0AB00D5882A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D452A45A24AFE0AB00D5882A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -69,6 +73,7 @@
 		D445EE8924AFE38C00786B24 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				D445EE9124AFF97C00786B24 /* Components */,
 				D452A46324AFE0AC00D5882A /* LaunchScreen.storyboard */,
 			);
 			path = UI;
@@ -97,6 +102,23 @@
 				D452A45C24AFE0AB00D5882A /* ImageGalleryView.swift */,
 			);
 			path = ImageGallery;
+			sourceTree = "<group>";
+		};
+		D445EE9124AFF97C00786B24 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */,
+				D445EE9624AFFAD700786B24 /* ErrorView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		D445EE9824AFFCD100786B24 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				D445EE9924AFFD0500786B24 /* String+Localized.swift */,
+			);
+			path = Helpers;
 			sourceTree = "<group>";
 		};
 		D452A44C24AFE0AB00D5882A = {
@@ -246,7 +268,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				D452A45924AFE0AB00D5882A /* AppDelegate.swift in Sources */,
+				D445EE9324AFF99100786B24 /* ActivityIndicatorview.swift in Sources */,
 				D452A45B24AFE0AB00D5882A /* SceneDelegate.swift in Sources */,
+				D445EE9724AFFAD700786B24 /* ErrorView.swift in Sources */,
 				D452A45D24AFE0AB00D5882A /* ImageGalleryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
