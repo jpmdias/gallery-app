@@ -58,6 +58,7 @@ final class ServiceManager {
                 #endif
                 return Fail(error: APIError.error(error))
             }
+            .print("GET")
             .subscribe(on: DispatchQueue.global())
             .receive(on: DispatchQueue.main)
             .eraseToAnyPublisher()

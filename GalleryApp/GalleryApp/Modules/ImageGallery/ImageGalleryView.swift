@@ -63,7 +63,9 @@ struct ImageGalleryView: View {
 #if DEBUG
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ImageGalleryBuilder.makeImageGalleryView()
+        ImageGalleryBuilder.makeImageGalleryView(
+            provider: ServiceManager(session: URLSession.shared)
+        )
     }
 }
 #endif

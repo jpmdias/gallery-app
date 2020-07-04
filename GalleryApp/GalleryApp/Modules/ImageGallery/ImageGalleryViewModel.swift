@@ -13,9 +13,11 @@ final class ImageGalleryViewModel: ObservableObject {
     @Published var state: State
     @Published var query: String
 
+    private let provider: FlickrProvider
     private var cancelBag = Set<AnyCancellable>()
 
-    init() {
+    init(provider: FlickrProvider) {
+        self.provider = provider
         self.state = .initial
         self.query = ""
     }
