@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>f9cc014fa76b098f9e82f1c288379ea1</string>
+	<key>BASE_URL</key>
+	<string>https://api.flickr.com/services/rest/</string>
+</dict>
+</plist>

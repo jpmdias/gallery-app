@@ -20,6 +20,8 @@
 		D47A175D24B009B4000213BC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D47A175F24B009B4000213BC /* Localizable.strings */; };
 		D47A176124B00BC9000213BC /* SearchBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47A176024B00BC9000213BC /* SearchBarView.swift */; };
 		D47A176524B00FFD000213BC /* ResignKeyboardOnDragGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47A176424B00FFD000213BC /* ResignKeyboardOnDragGesture.swift */; };
+		D47A176824B0252E000213BC /* ServiceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47A176724B0252E000213BC /* ServiceManager.swift */; };
+		D47A176A24B0256C000213BC /* APIConfiguration.plist in Resources */ = {isa = PBXBuildFile; fileRef = D47A176924B0256C000213BC /* APIConfiguration.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,6 +52,8 @@
 		D47A175E24B009B4000213BC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D47A176024B00BC9000213BC /* SearchBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBarView.swift; sourceTree = "<group>"; };
 		D47A176424B00FFD000213BC /* ResignKeyboardOnDragGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResignKeyboardOnDragGesture.swift; sourceTree = "<group>"; };
+		D47A176724B0252E000213BC /* ServiceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceManager.swift; sourceTree = "<group>"; };
+		D47A176924B0256C000213BC /* APIConfiguration.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = APIConfiguration.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -73,6 +77,7 @@
 		D445EE8824AFE38400786B24 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				D47A176924B0256C000213BC /* APIConfiguration.plist */,
 				D452A46624AFE0AC00D5882A /* Info.plist */,
 				D452A45E24AFE0AC00D5882A /* Assets.xcassets */,
 				D47A175F24B009B4000213BC /* Localizable.strings */,
@@ -159,6 +164,7 @@
 				D445EE9824AFFCD100786B24 /* Helpers */,
 				D445EE8B24AFE3CC00786B24 /* Modules */,
 				D445EE8824AFE38400786B24 /* Resources */,
+				D47A176624B02505000213BC /* Services */,
 				D445EE8A24AFE39A00786B24 /* System */,
 				D445EE8924AFE38C00786B24 /* UI */,
 			);
@@ -187,6 +193,14 @@
 				D47A176424B00FFD000213BC /* ResignKeyboardOnDragGesture.swift */,
 			);
 			path = Helpers;
+			sourceTree = "<group>";
+		};
+		D47A176624B02505000213BC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D47A176724B0252E000213BC /* ServiceManager.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -272,6 +286,7 @@
 			files = (
 				D452A46524AFE0AC00D5882A /* LaunchScreen.storyboard in Resources */,
 				D47A175D24B009B4000213BC /* Localizable.strings in Resources */,
+				D47A176A24B0256C000213BC /* APIConfiguration.plist in Resources */,
 				D452A46224AFE0AC00D5882A /* Preview Assets.xcassets in Resources */,
 				D452A45F24AFE0AC00D5882A /* Assets.xcassets in Resources */,
 			);
@@ -300,6 +315,7 @@
 				D445EE9724AFFAD700786B24 /* ErrorView.swift in Sources */,
 				D445EE9024AFF80B00786B24 /* ImageGalleryBuilder.swift in Sources */,
 				D452A45D24AFE0AB00D5882A /* ImageGalleryView.swift in Sources */,
+				D47A176824B0252E000213BC /* ServiceManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
