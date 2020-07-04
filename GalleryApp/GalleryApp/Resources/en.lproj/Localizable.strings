@@ -2,3 +2,4 @@
 "image_gallery_loading_images" = "Loading images...";
 "generic_error_occured_title" = "Oops!\nSomething went wrong";
 "generic_error_try_again" = "Try again";
+"image_search_placeholder" = "Search photos";

@@ -7,20 +7,34 @@ struct ImageGalleryView: View {
     var body: some View {
         NavigationView {
             ScrollView(.vertical) {
+                searchView
                 contentView
             }
             .navigationBarTitle("app_title")
+            .navigationBarHidden(!viewModel.query.isEmpty)
+            .resignKeyboardOnDragGesture()
         }
     }
 
     private var contentView: AnyView {
         switch viewModel.state {
+            case .initial:
+                return AnyView(EmptyView())
             case .loading:
                 return AnyView(loadingView)
             case .failed(let error):
                 return AnyView(failedView(error: error))
             case .loaded(let content):
                 return AnyView(loadedView(content: content))
+        }
+    }
+
+    private var searchView: some View {
+        SearchBarView(
+            placeholder: "image_search_placeholder",
+            text: $viewModel.query
+        ) {
+            // TODO: Handle search term
         }
     }
 
