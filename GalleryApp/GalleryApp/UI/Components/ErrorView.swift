@@ -6,14 +6,15 @@ struct ErrorView: View {
     let retryAction: () -> Void
 
     var body: some View {
-        VStack(spacing: 20) {
-            Text("Oops! Something went wrong.")
-                .font(.title)
-            Text(error.localizedDescription)
-                .font(.callout)
+        VStack(spacing: 5) {
+            Text("generic_error_occured_title")
+                .multilineTextAlignment(.center)
+                .font(.body)
+            Text("(\(error.localizedDescription))")
+                .font(.caption)
                 .multilineTextAlignment(.center)
             Button(action: retryAction) {
-                Text("Try Again")
+                Text("generic_error_try_again")
             }
         }
     }
