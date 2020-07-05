@@ -7,8 +7,6 @@ struct ImageGalleryView: View {
     var body: some View {
         NavigationView {
             contentView
-                .navigationBarTitle("app_title")
-                .navigationBarHidden(!viewModel.query.isEmpty)
                 .resignKeyboardOnDragGesture()
         }
     }
@@ -39,6 +37,8 @@ struct ImageGalleryView: View {
             searchView
             Spacer()
         }
+        .navigationBarTitle("app_title")
+        .navigationBarHidden(!viewModel.query.isEmpty)
     }
 
     private var loadingView: some View {
@@ -51,6 +51,7 @@ struct ImageGalleryView: View {
                 .font(.callout)
             Spacer()
         }
+        .navigationBarHidden(true)
     }
 
     private func loadedView(content: [URL]) -> some View {
@@ -60,6 +61,7 @@ struct ImageGalleryView: View {
                 GalleryImageView(url: imageURL, cache: self.viewModel.imageCache)
             }
         }
+        .navigationBarHidden(true)
     }
 
     private func failedView(error: Error) -> some View {
@@ -70,6 +72,8 @@ struct ImageGalleryView: View {
             }
             Spacer()
         }
+        .navigationBarTitle("app_title")
+        .navigationBarHidden(!viewModel.query.isEmpty)
     }
 }
 
