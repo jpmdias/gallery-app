@@ -21,7 +21,7 @@ struct GalleryImageView: View {
                     .resizable()
                     .scaledToFit()
             } else {
-                ActivityIndicatorView(style: .medium)
+                ActivityIndicatorView(style: .large)
             }
         }
     }
