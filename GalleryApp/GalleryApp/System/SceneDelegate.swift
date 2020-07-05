@@ -10,12 +10,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         willConnectTo session: UISceneSession,
         options connectionOptions: UIScene.ConnectionOptions
     ) {
-        let sessionManager = ServiceManager(session: URLSession.shared)
-        let imageCache = ImageCache()
-        let contentView = ImageGalleryBuilder.makeImageGalleryView(
-            provider: sessionManager,
-            imageCache: imageCache
-        )
+        let env = AppEnvironment.build()
+        let contentView = ImageGalleryBuilder
+            .makeImageGalleryView(container: env.container)
         
         if let windowScene = scene as? UIWindowScene {
             let window = UIWindow(windowScene: windowScene)

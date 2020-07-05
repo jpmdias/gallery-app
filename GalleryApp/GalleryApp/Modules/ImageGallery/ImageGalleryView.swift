@@ -58,7 +58,7 @@ struct ImageGalleryView: View {
         VStack(spacing: 0) {
             searchView
             GridView(content, columns: (2, 3)) { imageURL in
-                GalleryImageView(url: imageURL, cache: self.viewModel.imageCache)
+                GalleryImageView(url: imageURL, cache: self.viewModel.container.imageCache)
             }
         }
         .navigationBarHidden(true)
@@ -80,10 +80,7 @@ struct ImageGalleryView: View {
 #if DEBUG
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ImageGalleryBuilder.makeImageGalleryView(
-            provider: ServiceManager(session: URLSession.shared),
-            imageCache: ImageCache()
-        )
+        ImageGalleryBuilder.makeImageGalleryView(container: .stub)
     }
 }
 #endif

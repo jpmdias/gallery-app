@@ -13,13 +13,11 @@ final class ImageGalleryViewModel: ObservableObject {
     @Published var state: State
     @Published var query: String
 
-    let imageCache: ImageCache
-    private let provider: FlickrProvider
+    let container: DIContainer
     private var cancelBag = Set<AnyCancellable>()
 
-    init(provider: FlickrProvider, imageCache: ImageCache) {
-        self.provider = provider
-        self.imageCache = imageCache
+    init(container: DIContainer) {
+        self.container = container
         self.state = .initial
         self.query = ""
     }
@@ -29,9 +27,9 @@ final class ImageGalleryViewModel: ObservableObject {
 
         state = .loading
 
-        provider.search(query: query, page: 1)
+        container.provider.search(query: query, page: 1)
             .map { $0.photos.map(\.id) }
-            .map { $0.map(self.provider.getImageURL) }
+            .map { $0.map(self.container.provider.getImageURL) }
             .sink(
                 receiveCompletion: { _ in },
                 receiveValue: receivedValue)
