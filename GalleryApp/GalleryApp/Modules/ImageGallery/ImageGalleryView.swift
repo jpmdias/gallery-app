@@ -6,21 +6,17 @@ struct ImageGalleryView: View {
 
     var body: some View {
         NavigationView {
-            VStack {
-                searchView
-                contentView
-                Spacer()
-            }
-            .navigationBarTitle("app_title")
-            .navigationBarHidden(!viewModel.query.isEmpty)
-            .resignKeyboardOnDragGesture()
+            contentView
+                .navigationBarTitle("app_title")
+                .navigationBarHidden(!viewModel.query.isEmpty)
+                .resignKeyboardOnDragGesture()
         }
     }
 
     private var contentView: AnyView {
         switch viewModel.state {
             case .initial:
-                return AnyView(EmptyView())
+                return AnyView(initialView)
             case .loading:
                 return AnyView(loadingView)
             case .failed(let error):
@@ -38,30 +34,42 @@ struct ImageGalleryView: View {
         )
     }
 
+    private var initialView: some View {
+        VStack {
+            searchView
+            Spacer()
+        }
+    }
+
     private var loadingView: some View {
         VStack(spacing: 10) {
+            searchView
             ActivityIndicatorView(style: .large)
+                .padding(.top, 10)
             Text("image_gallery_loading_images")
                 .bold()
                 .font(.callout)
+            Spacer()
         }
-        .padding(.vertical, 20)
     }
 
     private func loadedView(content: [URL]) -> some View {
-        List {
-            ForEach(content, id: \.self) { imageURL in
+        VStack(spacing: 0) {
+            searchView
+            GridView(content, columns: (2, 3)) { imageURL in
                 GalleryImageView(url: imageURL, cache: self.viewModel.imageCache)
-                    .listRowInsets(EdgeInsets())
             }
         }
     }
 
     private func failedView(error: Error) -> some View {
-        ErrorView(error: error) {
-            // TODO: Retry Action
+        VStack(spacing: 20) {
+            searchView
+            ErrorView(error: error) {
+                // TODO: Retry Action
+            }
+            Spacer()
         }
-        .padding(.vertical, 20)
     }
 }
 

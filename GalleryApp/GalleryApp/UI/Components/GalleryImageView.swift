@@ -17,7 +17,9 @@ struct GalleryImageView: View {
     private var content: some View {
         Group {
             if loader.image != nil {
-                Image(uiImage: loader.image!).resizable()
+                Image(uiImage: loader.image!)
+                    .resizable()
+                    .scaledToFit()
             } else {
                 ActivityIndicatorView(style: .medium)
             }

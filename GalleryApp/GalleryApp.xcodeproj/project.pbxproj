@@ -28,6 +28,7 @@
 		D47A176824B0252E000213BC /* ServiceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47A176724B0252E000213BC /* ServiceManager.swift */; };
 		D47A176A24B0256C000213BC /* APIConfiguration.plist in Resources */ = {isa = PBXBuildFile; fileRef = D47A176924B0256C000213BC /* APIConfiguration.plist */; };
 		D4A5339D24B16C13001E67E7 /* ZipCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A5339C24B16C13001E67E7 /* ZipCollection.swift */; };
+		D4C0064124B1F71F00CF3175 /* GridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4C0064024B1F71F00CF3175 /* GridView.swift */; };
 		D4DB96C624B14DDA00DACD16 /* GalleryImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DB96C524B14DDA00DACD16 /* GalleryImageView.swift */; };
 /* End PBXBuildFile section */
 
@@ -67,6 +68,7 @@
 		D47A176724B0252E000213BC /* ServiceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceManager.swift; sourceTree = "<group>"; };
 		D47A176924B0256C000213BC /* APIConfiguration.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = APIConfiguration.plist; sourceTree = "<group>"; };
 		D4A5339C24B16C13001E67E7 /* ZipCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZipCollection.swift; sourceTree = "<group>"; };
+		D4C0064024B1F71F00CF3175 /* GridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridView.swift; sourceTree = "<group>"; };
 		D4DB96C524B14DDA00DACD16 /* GalleryImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryImageView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -144,6 +146,7 @@
 				D445EE9624AFFAD700786B24 /* ErrorView.swift */,
 				D4DB96C524B14DDA00DACD16 /* GalleryImageView.swift */,
 				D47A176024B00BC9000213BC /* SearchBarView.swift */,
+				D4C0064024B1F71F00CF3175 /* GridView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -367,6 +370,7 @@
 				D452A45D24AFE0AB00D5882A /* ImageGalleryView.swift in Sources */,
 				D46EE10B24B0E9820009E6E6 /* FlickrProvider.swift in Sources */,
 				D4A5339D24B16C13001E67E7 /* ZipCollection.swift in Sources */,
+				D4C0064124B1F71F00CF3175 /* GridView.swift in Sources */,
 				D47A176824B0252E000213BC /* ServiceManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
