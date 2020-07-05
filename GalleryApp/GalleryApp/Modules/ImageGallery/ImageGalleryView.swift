@@ -6,9 +6,10 @@ struct ImageGalleryView: View {
 
     var body: some View {
         NavigationView {
-            ScrollView(.vertical) {
+            VStack {
                 searchView
                 contentView
+                Spacer()
             }
             .navigationBarTitle("app_title")
             .navigationBarHidden(!viewModel.query.isEmpty)
@@ -32,10 +33,9 @@ struct ImageGalleryView: View {
     private var searchView: some View {
         SearchBarView(
             placeholder: "image_search_placeholder",
-            text: $viewModel.query
-        ) {
-            // TODO: Handle search term
-        }
+            text: $viewModel.query,
+            onSubmit: viewModel.search
+        )
     }
 
     private var loadingView: some View {
@@ -48,8 +48,13 @@ struct ImageGalleryView: View {
         .padding(.vertical, 20)
     }
 
-    private func loadedView(content: [Image]) -> some View {
-        EmptyView()
+    private func loadedView(content: [URL]) -> some View {
+        List {
+            ForEach(content, id: \.self) { imageURL in
+                GalleryImageView(url: imageURL, cache: self.viewModel.imageCache)
+                    .listRowInsets(EdgeInsets())
+            }
+        }
     }
 
     private func failedView(error: Error) -> some View {
@@ -64,7 +69,8 @@ struct ImageGalleryView: View {
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ImageGalleryBuilder.makeImageGalleryView(
-            provider: ServiceManager(session: URLSession.shared)
+            provider: ServiceManager(session: URLSession.shared),
+            imageCache: ImageCache()
         )
     }
 }
