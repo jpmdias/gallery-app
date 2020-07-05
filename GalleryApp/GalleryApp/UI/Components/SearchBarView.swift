@@ -13,6 +13,7 @@ struct SearchBarView: UIViewRepresentable {
     func makeUIView(context: Context) -> UISearchBar {
         let searchBar = UISearchBar(frame: .zero)
         searchBar.placeholder = NSLocalizedString(placeholder, comment: "")
+        searchBar.text = text
         searchBar.searchBarStyle = .minimal
         searchBar.delegate = context.coordinator
         return searchBar
