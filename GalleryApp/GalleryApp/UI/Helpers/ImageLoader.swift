@@ -5,34 +5,30 @@ final class ImageLoader: ObservableObject {
 
     @Published var image: UIImage?
 
-    private let url: URL
-
     private var isLoading: Bool
     private var cache: ImageCache?
     private var cancelBag = Set<AnyCancellable>()
 
     private static let queue = DispatchQueue(label: "image-queue")
 
-    init(url: URL, cache: ImageCache? = nil) {
-        self.url = url
+    init(cache: ImageCache? = nil) {
         self.cache = cache
         self.isLoading = false
     }
 
-    func load() {
+    func load(url: URL) {
         guard !isLoading else { return }
 
         if let image = cache?[url] {
-            self.image = image
-            return
+            return self.image = image
         }
 
         URLSession.shared.dataTaskPublisher(for: url)
             .map { UIImage(data: $0.data) }
-            .replaceError(with: nil)
+            .replaceError(with: UIImage())
             .handleEvents(
                 receiveSubscription: onStart,
-                receiveOutput: cache,
+                receiveOutput: { [weak self] in self?.cacheValue($0, fromURL: url) },
                 receiveCompletion: { [weak self] _ in self?.onFinish() },
                 receiveCancel: onFinish)
             .subscribe(on: Self.queue)
@@ -53,7 +49,7 @@ final class ImageLoader: ObservableObject {
         isLoading = false
     }
 
-    private func cache(_ image: UIImage?) {
+    private func cacheValue(_ image: UIImage?, fromURL url: URL) {
         image.map { cache?[url] = $0 }
     }
 }

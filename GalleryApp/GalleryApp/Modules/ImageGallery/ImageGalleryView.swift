@@ -53,12 +53,15 @@ struct ImageGalleryView: View {
         }
         .navigationBarHidden(true)
     }
-
-    private func loadedView(content: [URL]) -> some View {
+    
+    private func loadedView(content: [String]) -> some View {
         VStack(spacing: 0) {
             searchView
-            GridView(content, columns: (2, 3)) { imageURL in
-                GalleryImageView(url: imageURL, cache: self.viewModel.container.imageCache)
+            GridView(content, columns: (2, 3)) { photoID in
+                ImageGalleryBuilder.makeFlickrImageView(
+                    container: self.viewModel.container,
+                    photoID: photoID
+                )
             }
         }
         .navigationBarHidden(true)
