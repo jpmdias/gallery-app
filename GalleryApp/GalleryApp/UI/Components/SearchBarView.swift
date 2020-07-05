@@ -36,12 +36,9 @@ extension SearchBarView {
             self.onSubmit = onSubmit
         }
 
-        func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-            text = searchText
-        }
-
         func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
             searchBar.resignFirstResponder()
+            searchBar.text.map { self.text = $0 }
             onSubmit()
         }
     }

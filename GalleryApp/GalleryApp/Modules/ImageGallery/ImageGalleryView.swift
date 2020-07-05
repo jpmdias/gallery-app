@@ -38,7 +38,6 @@ struct ImageGalleryView: View {
             Spacer()
         }
         .navigationBarTitle("app_title")
-        .navigationBarHidden(!viewModel.query.isEmpty)
     }
 
     private var loadingView: some View {
@@ -75,8 +74,7 @@ struct ImageGalleryView: View {
             }
             Spacer()
         }
-        .navigationBarTitle("app_title")
-        .navigationBarHidden(!viewModel.query.isEmpty)
+        .navigationBarHidden(true)
     }
 }
 
