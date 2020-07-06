@@ -61,7 +61,7 @@ struct ImageGalleryView: View {
                     container: self.viewModel.container,
                     photoID: photo.id
                 )
-                    .onAppear { self.viewModel.photoDidAppear(photo: photo)}
+                .onAppear { self.viewModel.photoDidAppear(photo: photo)}
             }
         }
         .navigationBarHidden(true)
@@ -70,9 +70,7 @@ struct ImageGalleryView: View {
     private func failedView(error: Error) -> some View {
         VStack(spacing: 20) {
             searchView
-            ErrorView(error: error) {
-                // TODO: Retry Action
-            }
+            ErrorView(error: error, retryAction: viewModel.search)
             Spacer()
         }
         .navigationBarHidden(true)

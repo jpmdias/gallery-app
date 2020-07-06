@@ -35,7 +35,12 @@ struct FlickrImageView: View {
     }
     
     var errorView: some View {
-        // TODO: Empty View
-        EmptyView().background(Color.black)
+        VStack(alignment: .center) {
+            Spacer()
+            Text("image_not_loading")
+                .font(.caption)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
     }
 }

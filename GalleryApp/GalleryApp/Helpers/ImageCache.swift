@@ -1,9 +1,9 @@
 import UIKit
 
 struct ImageCache {
-
+    
     private let cache = NSCache<NSURL, UIImage>()
-
+    
     subscript(_ key: URL) -> UIImage? {
         get { cache.object(forKey: key as NSURL) }
         set {
