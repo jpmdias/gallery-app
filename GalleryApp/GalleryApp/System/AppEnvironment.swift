@@ -7,7 +7,8 @@ struct AppEnvironment {
         let session = makeURLSession()
         let provider = ServiceManager(session: session)
         let imageCache = ImageCache()
-        let container = DIContainer(provider: provider, imageCache: imageCache)
+        let urlCache = URLCache()
+        let container = DIContainer(provider: provider, imageCache: imageCache, urlCache: urlCache)
         return AppEnvironment(container: container)
     }
 

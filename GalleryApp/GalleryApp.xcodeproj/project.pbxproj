@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D4359D8124B3328A009820BA /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8024B3328A009820BA /* ImageCache.swift */; };
+		D4359D8324B332DC009820BA /* URLCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8224B332DC009820BA /* URLCache.swift */; };
 		D445EE8E24AFECCA00786B24 /* ImageGalleryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE8D24AFECCA00786B24 /* ImageGalleryViewModel.swift */; };
 		D445EE9024AFF80B00786B24 /* ImageGalleryBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE8F24AFF80B00786B24 /* ImageGalleryBuilder.swift */; };
 		D445EE9324AFF99100786B24 /* ActivityIndicatorview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */; };
@@ -45,6 +47,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		D4359D8024B3328A009820BA /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
+		D4359D8224B332DC009820BA /* URLCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLCache.swift; sourceTree = "<group>"; };
 		D445EE8D24AFECCA00786B24 /* ImageGalleryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGalleryViewModel.swift; sourceTree = "<group>"; };
 		D445EE8F24AFF80B00786B24 /* ImageGalleryBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGalleryBuilder.swift; sourceTree = "<group>"; };
 		D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIndicatorview.swift; sourceTree = "<group>"; };
@@ -94,6 +98,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		D4359D7F24B3327C009820BA /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				D4359D8024B3328A009820BA /* ImageCache.swift */,
+				D4359D8224B332DC009820BA /* URLCache.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
 		D445EE8824AFE38400786B24 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -157,13 +170,6 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
-		D445EE9824AFFCD100786B24 /* Helpers */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Helpers;
-			sourceTree = "<group>";
-		};
 		D452A44C24AFE0AB00D5882A = {
 			isa = PBXGroup;
 			children = (
@@ -185,8 +191,8 @@
 		D452A45724AFE0AB00D5882A /* GalleryApp */ = {
 			isa = PBXGroup;
 			children = (
+				D4359D7F24B3327C009820BA /* Helpers */,
 				D46EE11124B110300009E6E6 /* Models */,
-				D445EE9824AFFCD100786B24 /* Helpers */,
 				D445EE8B24AFE3CC00786B24 /* Modules */,
 				D445EE8824AFE38400786B24 /* Resources */,
 				D47A176624B02505000213BC /* Services */,
@@ -380,6 +386,7 @@
 				D46EE11B24B13C6D0009E6E6 /* ImageLoader.swift in Sources */,
 				D452A45B24AFE0AB00D5882A /* SceneDelegate.swift in Sources */,
 				D46EE11024B0FC5D0009E6E6 /* FlickrImageResponse.swift in Sources */,
+				D4359D8124B3328A009820BA /* ImageCache.swift in Sources */,
 				D47A176124B00BC9000213BC /* SearchBarView.swift in Sources */,
 				D4C0064924B24E6300CF3175 /* DIContainer.swift in Sources */,
 				D445EE9724AFFAD700786B24 /* ErrorView.swift in Sources */,
@@ -387,6 +394,7 @@
 				D452A45D24AFE0AB00D5882A /* ImageGalleryView.swift in Sources */,
 				D46EE10B24B0E9820009E6E6 /* FlickrProvider.swift in Sources */,
 				D4C0064124B1F71F00CF3175 /* GridView.swift in Sources */,
+				D4359D8324B332DC009820BA /* URLCache.swift in Sources */,
 				D47A176824B0252E000213BC /* ServiceManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

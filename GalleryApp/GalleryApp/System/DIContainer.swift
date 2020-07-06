@@ -5,6 +5,7 @@ struct DIContainer: EnvironmentKey {
 
     let provider: FlickrProvider
     let imageCache: ImageCache
+    let urlCache: URLCache
 
     static var defaultValue: DIContainer { Self.stub }
 
@@ -13,7 +14,8 @@ struct DIContainer: EnvironmentKey {
         let provider = ServiceManager(session: .shared)
         return DIContainer(
             provider: provider,
-            imageCache: ImageCache()
+            imageCache: ImageCache(),
+            urlCache: URLCache()
         )
     }
 }
