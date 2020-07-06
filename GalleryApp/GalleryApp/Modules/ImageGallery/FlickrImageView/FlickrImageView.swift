@@ -27,8 +27,11 @@ struct FlickrImageView: View {
     }
     
     var loadingView: some View {
-        ActivityIndicatorView(style: .large)
-            .frame(height: 150)
+        VStack(alignment: .center) {
+            Spacer()
+            ActivityIndicatorView(style: .large)
+            Spacer()
+        }
     }
     
     var errorView: some View {

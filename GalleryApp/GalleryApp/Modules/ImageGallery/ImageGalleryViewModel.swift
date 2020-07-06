@@ -6,7 +6,7 @@ final class ImageGalleryViewModel: ObservableObject {
     enum State {
         case initial
         case loading
-        case loaded(content: [String])
+        case loaded(content: [Photo])
         case failed(error: Error)
     }
 
@@ -28,7 +28,7 @@ final class ImageGalleryViewModel: ObservableObject {
         state = .loading
 
         container.provider.search(query: query, page: 1)
-            .map { $0.photos.map(\.id) }
+            .map { $0.photos }
             .sink(
                 receiveCompletion: { _ in },
                 receiveValue: { [weak self] in self?.state = .loaded(content: $0) })

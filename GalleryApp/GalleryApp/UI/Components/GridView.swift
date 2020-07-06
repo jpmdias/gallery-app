@@ -1,102 +1,73 @@
 import SwiftUI
 
-struct GridView<Data, Content>: View where Data: RandomAccessCollection, Content: View {
+struct GridView<Data, Content>: View where Data: RandomAccessCollection, Content: View, Data.Element: Identifiable {
 
-    private struct IdentifiableObject : Identifiable { var id: Int }
-
-    private let data: [Data.Element]
+    private let chunkedData: [[Data.Element]]
     private let content: (Data.Element) -> Content
-    private let columns: (portrait: Int, landscape: Int)
-
-    private let cellSpacing: CGFloat = 2
-
-    private var gridCols: Int {
-        UIDevice.current.orientation.isPortrait
-            ? columns.portrait
-            : columns.landscape
-    }
-
-    private var rows: Int {
-        data.count / gridCols
-    }
+    private let columns: Int
+    private let cellSpacing: CGFloat
 
     init(
         _ data: Data,
-        columns: (portrait: Int, landscape: Int),
+        columns: Int = 2,
+        spacing: CGFloat = 2,
         content: @escaping (Data.Element) -> Content
     ) {
-        self.data = data.map { $0 }
+        self.chunkedData = data.map { $0 }.chunked(into: columns)
+        self.columns = columns
+        self.cellSpacing = spacing
         self.content = content
-        self.columns = (portrait: max(columns.portrait, 1), landscape: max(columns.landscape, 1))
     }
 
     var body: some View {
         GeometryReader { geometry in
-            Group {
-                ScrollView {
-                    self.content(using: geometry)
+            List {
+                ForEach(0..<self.chunkedData.count) { index in
+                    HStack(spacing: self.cellSpacing) {
+                        ForEach(self.chunkedData[index]) { element in
+                            self.content(element)
+                                .frame(
+                                    width: self.cellSize(geometry: geometry),
+                                    height: self.cellSize(geometry: geometry)
+                                )
+                        }
+                    }.listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: self.cellSpacing, trailing: 0))
                 }
             }
         }
     }
 
-    private func rowAtIndex(
-        _ index: Int,
-        geometry: GeometryProxy,
-        isLastRow: Bool = false
-    ) -> some View {
-        HStack(spacing: cellSpacing) {
-            ForEach((0..<(isLastRow ? data.count % gridCols : gridCols))
-                .map(IdentifiableObject.init)) { column in
-                    self.content(self.data[index + column.id])
-                        .frame(width: geometry.size.width / CGFloat(self.gridCols))
-            }
-            if isLastRow { Spacer() }
-        }
+    func cellSize(geometry: GeometryProxy) -> CGFloat {
+        geometry.size.width / CGFloat(self.columns)
     }
-
-    private func content(using geometry: GeometryProxy) -> some View {
-        VStack(spacing: cellSpacing) {
-            ForEach((0..<self.rows).map(IdentifiableObject.init)) { row in
-                self.rowAtIndex(
-                    row.id * self.gridCols,
-                    geometry: geometry
-                )
-            }
-            // Handle last row
-            if (self.data.count % self.gridCols > 0) {
-                self.rowAtIndex(
-                    self.gridCols * self.rows,
-                    geometry: geometry,
-                    isLastRow: true
-                )
-            }
-        }
-    }
-
 }
 
 #if DEBUG
 struct GridView_Previews: PreviewProvider {
 
-    static let months: [String] = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December"
+    struct Month: Identifiable {
+        let id: Int
+        let month: String
+    }
+
+    static let months: [Month] = [
+        Month(id: 0, month: "January"),
+        Month(id: 1, month: "February"),
+        Month(id: 2, month: "March"),
+        Month(id: 3, month: "April"),
+        Month(id: 4, month: "May"),
+        Month(id: 5, month: "June"),
+        Month(id: 6, month: "July"),
+        Month(id: 7, month: "August"),
+        Month(id: 8, month: "September"),
+        Month(id: 9, month: "October"),
+        Month(id: 10, month: "November"),
+        Month(id: 11, month: "December")
     ]
 
     static var previews: some View {
-        GridView(months, columns: (2, 3)) { month in
-            Text(month)
+        GridView(months) { month in
+            Text(month.month)
         }
     }
 }
