@@ -34,7 +34,7 @@ final class ImageGalleryViewModel: ObservableObject {
     }
 
     func photoDidAppear(photo: Photo) {
-        guard case let .loaded(content) = state, !isFetching, content.last == photo else {
+        guard case let .loaded(content) = state, !isFetching, content.suffix(10).contains(photo) else {
             return
         }
 
