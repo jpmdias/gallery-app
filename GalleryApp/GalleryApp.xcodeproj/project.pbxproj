@@ -10,6 +10,11 @@
 		D4359D8124B3328A009820BA /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8024B3328A009820BA /* ImageCache.swift */; };
 		D4359D8324B332DC009820BA /* URLCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8224B332DC009820BA /* URLCache.swift */; };
 		D4359D8624B3392B009820BA /* Array+Chunked.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8524B3392B009820BA /* Array+Chunked.swift */; };
+		D4359D8924B3521B009820BA /* FlickrProviderStub.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8824B3521B009820BA /* FlickrProviderStub.swift */; };
+		D4359D8B24B3527A009820BA /* Decodable+Stub.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D8A24B3527A009820BA /* Decodable+Stub.swift */; };
+		D4359D8E24B352BF009820BA /* search-results.json in Resources */ = {isa = PBXBuildFile; fileRef = D4359D8D24B352BF009820BA /* search-results.json */; };
+		D4359D9024B353F0009820BA /* get-sizes.json in Resources */ = {isa = PBXBuildFile; fileRef = D4359D8F24B353F0009820BA /* get-sizes.json */; };
+		D4359D9224B354F5009820BA /* ImageGalleryViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4359D9124B354F5009820BA /* ImageGalleryViewModelTests.swift */; };
 		D445EE8E24AFECCA00786B24 /* ImageGalleryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE8D24AFECCA00786B24 /* ImageGalleryViewModel.swift */; };
 		D445EE9024AFF80B00786B24 /* ImageGalleryBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE8F24AFF80B00786B24 /* ImageGalleryBuilder.swift */; };
 		D445EE9324AFF99100786B24 /* ActivityIndicatorview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */; };
@@ -51,6 +56,11 @@
 		D4359D8024B3328A009820BA /* ImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCache.swift; sourceTree = "<group>"; };
 		D4359D8224B332DC009820BA /* URLCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLCache.swift; sourceTree = "<group>"; };
 		D4359D8524B3392B009820BA /* Array+Chunked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Chunked.swift"; sourceTree = "<group>"; };
+		D4359D8824B3521B009820BA /* FlickrProviderStub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlickrProviderStub.swift; sourceTree = "<group>"; };
+		D4359D8A24B3527A009820BA /* Decodable+Stub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Decodable+Stub.swift"; sourceTree = "<group>"; };
+		D4359D8D24B352BF009820BA /* search-results.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "search-results.json"; sourceTree = "<group>"; };
+		D4359D8F24B353F0009820BA /* get-sizes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "get-sizes.json"; sourceTree = "<group>"; };
+		D4359D9124B354F5009820BA /* ImageGalleryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGalleryViewModelTests.swift; sourceTree = "<group>"; };
 		D445EE8D24AFECCA00786B24 /* ImageGalleryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGalleryViewModel.swift; sourceTree = "<group>"; };
 		D445EE8F24AFF80B00786B24 /* ImageGalleryBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageGalleryBuilder.swift; sourceTree = "<group>"; };
 		D445EE9224AFF99100786B24 /* ActivityIndicatorview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityIndicatorview.swift; sourceTree = "<group>"; };
@@ -114,8 +124,27 @@
 			isa = PBXGroup;
 			children = (
 				D4359D8524B3392B009820BA /* Array+Chunked.swift */,
+				D4359D8A24B3527A009820BA /* Decodable+Stub.swift */,
 			);
 			path = Extensions;
+			sourceTree = "<group>";
+		};
+		D4359D8724B3520A009820BA /* Stubs */ = {
+			isa = PBXGroup;
+			children = (
+				D4359D8C24B35285009820BA /* JSON */,
+				D4359D8824B3521B009820BA /* FlickrProviderStub.swift */,
+			);
+			path = Stubs;
+			sourceTree = "<group>";
+		};
+		D4359D8C24B35285009820BA /* JSON */ = {
+			isa = PBXGroup;
+			children = (
+				D4359D8D24B352BF009820BA /* search-results.json */,
+				D4359D8F24B353F0009820BA /* get-sizes.json */,
+			);
+			path = JSON;
 			sourceTree = "<group>";
 		};
 		D445EE8824AFE38400786B24 /* Resources */ = {
@@ -225,6 +254,7 @@
 			isa = PBXGroup;
 			children = (
 				D452A47124AFE0AC00D5882A /* Info.plist */,
+				D4359D9124B354F5009820BA /* ImageGalleryViewModelTests.swift */,
 			);
 			path = GalleryAppTests;
 			sourceTree = "<group>";
@@ -266,6 +296,7 @@
 		D47A176624B02505000213BC /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				D4359D8724B3520A009820BA /* Stubs */,
 				D46EE10924B0E84A0009E6E6 /* Providers */,
 				D46EE10C24B0FC1B0009E6E6 /* Responses */,
 				D47A176724B0252E000213BC /* ServiceManager.swift */,
@@ -335,6 +366,7 @@
 					};
 					D452A46A24AFE0AC00D5882A = {
 						CreatedOnToolsVersion = 11.5;
+						LastSwiftMigration = 1150;
 						TestTargetID = D452A45424AFE0AB00D5882A;
 					};
 				};
@@ -365,9 +397,11 @@
 			files = (
 				D452A46524AFE0AC00D5882A /* LaunchScreen.storyboard in Resources */,
 				D47A175D24B009B4000213BC /* Localizable.strings in Resources */,
+				D4359D8E24B352BF009820BA /* search-results.json in Resources */,
 				D47A176A24B0256C000213BC /* APIConfiguration.plist in Resources */,
 				D452A46224AFE0AC00D5882A /* Preview Assets.xcassets in Resources */,
 				D452A45F24AFE0AC00D5882A /* Assets.xcassets in Resources */,
+				D4359D9024B353F0009820BA /* get-sizes.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -387,11 +421,13 @@
 			files = (
 				D46EE11324B1103B0009E6E6 /* Photo.swift in Sources */,
 				D4C0064C24B25B2800CF3175 /* FlickrImageViewModel.swift in Sources */,
+				D4359D8B24B3527A009820BA /* Decodable+Stub.swift in Sources */,
 				D452A45924AFE0AB00D5882A /* AppDelegate.swift in Sources */,
 				D46EE10E24B0FC360009E6E6 /* FlickrSearchResponse.swift in Sources */,
 				D4DB96C624B14DDA00DACD16 /* FlickrImageView.swift in Sources */,
 				D47A176524B00FFD000213BC /* ResignKeyboardOnDragGesture.swift in Sources */,
 				D4C0064724B24E1F00CF3175 /* AppEnvironment.swift in Sources */,
+				D4359D8924B3521B009820BA /* FlickrProviderStub.swift in Sources */,
 				D445EE9324AFF99100786B24 /* ActivityIndicatorview.swift in Sources */,
 				D4359D8624B3392B009820BA /* Array+Chunked.swift in Sources */,
 				D445EE8E24AFECCA00786B24 /* ImageGalleryViewModel.swift in Sources */,
@@ -415,6 +451,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D4359D9224B354F5009820BA /* ImageGalleryViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -611,6 +648,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = GalleryAppTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.5;
@@ -621,6 +659,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.jpmdias.GalleryAppTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GalleryApp.app/GalleryApp";
@@ -632,6 +671,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = GalleryAppTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.5;

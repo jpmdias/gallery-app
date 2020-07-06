@@ -10,10 +10,8 @@ struct DIContainer: EnvironmentKey {
     static var defaultValue: DIContainer { Self.stub }
 
     static var stub: DIContainer {
-        // TODO: Stub Provider
-        let provider = ServiceManager(session: .shared)
-        return DIContainer(
-            provider: provider,
+        DIContainer(
+            provider: FlickrProviderStub(),
             imageCache: ImageCache(),
             urlCache: URLCache()
         )

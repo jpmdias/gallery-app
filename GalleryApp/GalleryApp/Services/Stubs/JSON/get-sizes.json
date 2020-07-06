@@ -1,0 +1,26 @@
+{
+    "sizes":{
+        "canblog":0,
+        "canprint":0,
+        "candownload":1,
+        "size":[
+            {
+                "label":"Large Square",
+                "width":150,
+                "height":150,
+                "source":"https:\/\/live.staticflickr.com\/65535\/50082726586_d9a8a239a7_q.jpg",
+                "url":"https:\/\/www.flickr.com\/photos\/189141747@N04\/50082726586\/sizes\/q\/",
+                "media":"photo"
+            },
+            {
+                "label":"Large",
+                "width":1024,
+                "height":1011,
+                "source":"https:\/\/live.staticflickr.com\/65535\/50082726586_d9a8a239a7_b.jpg",
+                "url":"https:\/\/www.flickr.com\/photos\/189141747@N04\/50082726586\/sizes\/l\/",
+                "media":"photo"
+            }
+        ]
+    },
+    "stat":"ok"
+}
