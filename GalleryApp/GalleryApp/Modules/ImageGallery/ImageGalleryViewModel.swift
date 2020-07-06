@@ -15,23 +15,49 @@ final class ImageGalleryViewModel: ObservableObject {
 
     let container: DIContainer
     private var cancelBag = Set<AnyCancellable>()
+    private var isFetching: Bool
+    private var pageIndex: Int
 
     init(container: DIContainer) {
         self.container = container
         self.state = .initial
         self.query = ""
+        self.pageIndex = 0
+        self.isFetching = false
     }
 
     func search() {
         cancelBag.removeAll()
-
+        pageIndex = 1
         state = .loading
+        requestImageSearch()
+    }
 
-        container.provider.search(query: query, page: 1)
+    func photoDidAppear(photo: Photo) {
+        guard case let .loaded(content) = state, !isFetching, content.last == photo else {
+            return
+        }
+
+        pageIndex += 1
+        requestImageSearch()
+    }
+
+    private func requestImageSearch() {
+        isFetching = true
+        container.provider.search(query: query, page: pageIndex)
             .map { $0.photos }
             .sink(
-                receiveCompletion: { _ in },
-                receiveValue: { [weak self] in self?.state = .loaded(content: $0) })
+                receiveCompletion: { [weak self] _ in self?.isFetching = false },
+                receiveValue: receiveValue)
             .store(in: &cancelBag)
+    }
+
+    private func receiveValue(photos: [Photo]) {
+        isFetching = false
+        if case let .loaded(content) = state {
+            state = .loaded(content: content + photos)
+        } else {
+            state = .loaded(content: photos)
+        }
     }
 }

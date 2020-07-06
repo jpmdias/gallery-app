@@ -22,9 +22,9 @@ struct GridView<Data, Content>: View where Data: RandomAccessCollection, Content
     var body: some View {
         GeometryReader { geometry in
             List {
-                ForEach(0..<self.chunkedData.count) { index in
+                ForEach(0..<self.chunkedData.count, id: \.self) { index in
                     HStack(spacing: self.cellSpacing) {
-                        ForEach(self.chunkedData[index]) { element in
+                        ForEach(self.chunkedData[index], id: \.id) { element in
                             self.content(element)
                                 .frame(
                                     width: self.cellSize(geometry: geometry),
@@ -37,7 +37,7 @@ struct GridView<Data, Content>: View where Data: RandomAccessCollection, Content
         }
     }
 
-    func cellSize(geometry: GeometryProxy) -> CGFloat {
+    private func cellSize(geometry: GeometryProxy) -> CGFloat {
         geometry.size.width / CGFloat(self.columns)
     }
 }

@@ -11,8 +11,7 @@ extension ServiceManager: FlickrProvider {
         get(path: "", params: [
             "method": "flickr.photos.search",
             "tags": query,
-            "page": String(page),
-            "per_page": "30"
+            "page": String(page)
         ])
     }
     

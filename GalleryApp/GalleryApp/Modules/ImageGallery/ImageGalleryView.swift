@@ -61,6 +61,7 @@ struct ImageGalleryView: View {
                     container: self.viewModel.container,
                     photoID: photo.id
                 )
+                    .onAppear { self.viewModel.photoDidAppear(photo: photo)}
             }
         }
         .navigationBarHidden(true)
